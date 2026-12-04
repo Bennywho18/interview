@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initGradientDescentLab();
   initActivationChart();
   initArchitectureExplorer();
+  initConvKernelLab();
+  initIouSimulator();
   initTemperatureLab();
   initTestTimeComputeChart();
   initAttentionLab();
@@ -825,6 +827,11 @@ const TIMELINE_EVENTS = [
   { year: "2017", cat: "llm", title: "Transformer《Attention Is All You Need》", desc: "Google 團隊發表純自注意力架構，徹底解放平行訓練算力，奠定所有 LLM 的共同基礎。" },
   { year: "2018–2020", cat: "llm", title: "BERT、GPT-3 與 Scaling Laws", desc: "預訓練典範成型；175B 參數的 GPT-3 展現驚人湧現能力，驗證算力與表現的冪律擴展關係。" },
   { year: "2022–2023", cat: "llm", title: "Chinchilla、RLHF 與 ChatGPT 浪潮", desc: "RLHF 對齊技術讓模型化身為流暢對話助理；GPT-4、Claude、Gemini 引領生成式 AI 普及全球。" },
+  { year: "2014–2015", cat: "cv", title: "R-CNN 與 YOLO 即時物件偵測", desc: "物件偵測邁向深度學習化：R-CNN 奠定兩階段框選基礎，YOLO 則以單階段網格推論實現即時高速偵測。" },
+  { year: "2015", cat: "cv", title: "U-Net 醫療影像語意分割", desc: "對稱編碼–解碼結構結合跳躍連接，僅需少量標註樣本即可達成高精準度像素級病灶與細胞分割。" },
+  { year: "2020", cat: "cv", title: "Vision Transformer (ViT) 跨界視覺", desc: "證明純 Transformer 將影像切分為 Patch 詞元後，在大規模資料下能超越傳統 CNN 的視覺表徵上限。" },
+  { year: "2021–2022", cat: "cv", title: "CLIP 圖文對齊與 Diffusion 擴散生成", desc: "CLIP 打通影像與文字共享語意空間；擴散模型（DDPM / Stable Diffusion）徹底革新高畫質影像生成。" },
+  { year: "2023–2024", cat: "cv", title: "SAM / SAM 2 萬物零樣本分割", desc: "Meta 發表 Segment Anything 基礎視覺模型，支援點選、框選或文字提示，實現跨影像與視訊的萬物分割。" },
   { year: "2024–2026", cat: "llm", title: "開源平權、原生全模態與推理模型時代", desc: "Llama 3 405B 與 DeepSeek-R1 實現開源追平；o 系列與 RL 思維鏈開啟「測試期算力擴展」與自主 Agent 新紀元。" }
 ];
 
@@ -835,6 +842,7 @@ function initTimeline() {
   const badgeMap = {
     ml: { label: "機器學習", cls: "pill-ml" },
     dl: { label: "深度學習", cls: "pill-dl" },
+    cv: { label: "影像辨識", cls: "pill-cv" },
     llm: { label: "大型語言模型", cls: "pill-llm" }
   };
 
@@ -924,6 +932,24 @@ const ADVISOR_SCENARIOS = [
     pillClass: "pill-ml",
     models: "K-Means 分群 / DBSCAN / PCA 降維",
     reason: "在缺乏預先定義標籤的情況下，非監督式分群演算法能在數秒內自動將數百萬筆會員依購買頻率、客單價與品類偏好切分出可執行的行銷族群。"
+  },
+  {
+    id: "aoi_defect",
+    title: "產線 AOI 零件瑕疵即時偵測",
+    sub: "高速攝影機・毫秒級產線節拍",
+    rec: "首選：影像辨識 (CV 單階段偵測)",
+    pillClass: "pill-cv",
+    models: "YOLO 系列 + TensorRT FP16/INT8 邊緣量化",
+    reason: "產線需在 10–30 毫秒內同時定位微小刮痕、缺件與焊點異常。單階段 YOLO 結合資料增強與邊緣 TensorRT 加速，能在工業電腦上穩定維持高 FPS 與高召回率。"
+  },
+  {
+    id: "visual_search",
+    title: "跨模態以圖搜圖與零樣本分類",
+    sub: "商品圖庫檢索・新品無需重訓",
+    rec: "首選：基礎視覺模型 (CLIP / VLM)",
+    pillClass: "pill-cv",
+    models: "CLIP / SigLIP 嵌入向量 + 向量資料庫 (Milvus / Qdrant)",
+    reason: "當電商每日新增上萬種新品、來不及重新標註訓練分類器時，利用圖文對比預訓練模型將影像與文字投影至同一向量空間，即可直接實現「文字搜圖」與零樣本分類。"
   }
 ];
 
@@ -974,7 +1000,18 @@ const GLOSSARY_TERMS = [
   { term: "檢索增強生成 RAG", cat: "llm", desc: "在生成答案前先從外部資料庫檢索即時權威段落塞入提示詞，有效降低幻覺並整合企業私有知識。" },
   { term: "混合專家 MoE", cat: "llm", desc: "將龐大模型切分為多個專家模組，每次推論僅動態啟動少數專家，兼顧兆級知識容量與高效推論速度。" },
   { term: "測試期算力 Test-Time Compute", cat: "llm", desc: "2025–2026 推理模型核心典範：讓模型在回答前投入更多推論算力進行思維鏈搜尋、反覆驗證與自我修正。" },
-  { term: "原生全模態 Native Multimodal", cat: "llm", desc: "將文字、影像、音訊與影片統一詞元化進入同一個神經骨幹處理，不再依賴拼裝式轉接器。" }
+  { term: "原生全模態 Native Multimodal", cat: "llm", desc: "將文字、影像、音訊與影片統一詞元化進入同一個神經骨幹處理，不再依賴拼裝式轉接器。" },
+  { term: "卷積核 Convolution Kernel", cat: "cv", desc: "滑動掃描影像局部像素矩陣的權重濾波器（如 3×3），用來自動萃取邊緣、紋理與高階空間特徵。" },
+  { term: "IoU 交併比與 mAP", cat: "cv", desc: "IoU 衡量預測框與真實框的重疊比例（交集÷聯集）；mAP 則是物件偵測在各類別與不同信心門檻下的綜合平均精度。" },
+  { term: "NMS 非極大值抑制", cat: "cv", desc: "物件偵測的關鍵後處理步驟，保留信心分數最高的預測框，並移除與其重疊度（IoU）過高的重複框。" },
+  { term: "資料增強 Data Augmentation", cat: "cv", desc: "透過旋轉、翻轉、裁切、色域擾動與 Mosaic 拼貼等變換擴充訓練影像多樣性，大幅提升模型抗干擾與泛化力。" },
+  { term: "Vision Transformer (ViT)", cat: "cv", desc: "將影像切分為固定大小的小塊（Patch）作為序列詞元輸入 Transformer，透過自注意力捕捉全圖全域關聯。" },
+  { term: "擴散模型 Diffusion Model", cat: "cv", desc: "透過正向逐步加噪與反向學習逐步去噪的生成架構（如 Stable Diffusion），是目前高畫質影像與影片生成的主流。" },
+  { term: "精確率與召回率 Precision / Recall", cat: "ml", desc: "Precision 衡量「預測為正的樣本中有多少是真的正」（避免誤報）；Recall 衡量「所有真實正樣本中有多少被成功抓出」（避免漏報）。" },
+  { term: "BatchNorm vs LayerNorm", cat: "dl", desc: "兩種正規化層：BatchNorm 跨樣本沿批次維度正規化（CNN 常用）；LayerNorm 針對單一樣本內部特徵正規化（Transformer 標配）。" },
+  { term: "遷移學習 Transfer Learning", cat: "dl", desc: "將大型資料集預訓練好的模型權重遷移至新領域，僅微調少數層即可在少量標註樣本下快速收斂。" },
+  { term: "KV Cache 鍵值快取", cat: "llm", desc: "LLM 自回歸生成時將過去詞元的 Key 與 Value 向量快取於顯存中，避免每次生成新字都重算整段歷史注意力。" },
+  { term: "LoRA / QLoRA 低秩微調", cat: "llm", desc: "凍結大模型原始權重，僅於旁路注入極小的低秩矩陣進行訓練；QLoRA 更結合 4-bit 量化讓單卡即可微調百億參數模型。" }
 ];
 
 function initGlossary() {
@@ -984,6 +1021,7 @@ function initGlossary() {
   const badgeMap = {
     ml: { label: "ML", cls: "pill-ml" },
     dl: { label: "DL", cls: "pill-dl" },
+    cv: { label: "CV", cls: "pill-cv" },
     llm: { label: "LLM", cls: "pill-llm" }
   };
 
@@ -1696,4 +1734,231 @@ function initTestTimeComputeChart() {
     <text x="${pad.l + 10}" y="${pad.t + 10}" text-anchor="start" font-size="10.5" font-weight="700" fill="#EA580C">推理模型 (System-2：允許思維鏈自我驗證)</text>
     <text x="${W / 2}" y="${H - 0}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.55">推論期思考詞元預算 (Thinking Tokens，對數尺度)</text>
   `;
+}
+
+
+/* ==========================================================================
+   17. CV Deep-Dive: 3x3 Convolution Kernel & Feature Map Visualizer
+   ========================================================================== */
+function initConvKernelLab() {
+  const btns = document.querySelectorAll("[data-conv-mode]");
+  const inSvg = document.getElementById("convInputSvg");
+  const outSvg = document.getElementById("convOutputSvg");
+  const kernelGrid = document.getElementById("convKernelGrid");
+  const comm = document.getElementById("convCommentary");
+  if (!inSvg || !outSvg || !kernelGrid || !comm) return;
+
+  // 6x6 synthetic image with a bright L-shaped / block object
+  const img = [
+    [20,  20,  20,  20,  20,  20],
+    [20, 220, 220, 220,  20,  20],
+    [20, 220, 220, 220,  20,  20],
+    [20, 220, 220, 220,  20,  20],
+    [20,  20,  20,  20,  20,  20],
+    [20,  20,  20,  20,  20,  20]
+  ];
+
+  const kernels = {
+    sobelY: {
+      name: "水平邊緣檢測 (Sobel-Y)",
+      k: [[1, 2, 1], [0, 0, 0], [-1, -2, -1]],
+      div: 1,
+      abs: true,
+      desc: "上方權重為正、下方為負、中間為 0。當視窗滑過上下亮度差異大的「水平邊界」時輸出極高數值（亮起），純色平坦區域則相互抵銷為 0。",
+      formula: "Top(+) − Bottom(−) → 偵測水平輪廓邊界"
+    },
+    sobelX: {
+      name: "垂直邊緣檢測 (Sobel-X)",
+      k: [[1, 0, -1], [2, 0, -2], [1, 0, -1]],
+      div: 1,
+      abs: true,
+      desc: "左側權重為正、右側為負。專門捕捉影像中由左至右的明暗跳變，將物件的「垂直側邊線條」精準突顯出來。",
+      formula: "Left(+) − Right(−) → 偵測垂直輪廓邊界"
+    },
+    sharpen: {
+      name: "銳化濾波 (Sharpen)",
+      k: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]],
+      div: 1,
+      abs: false,
+      desc: "大幅強化中心像素（×5）並減去上下左右鄰居（−1），放大局部像素與周圍的對比度，讓模糊物體的細節與輪廓更清晰銳利。",
+      formula: "5·Center − Neighbors → 放大局部對比"
+    },
+    blur: {
+      name: "高斯平滑 (Box / Gaussian Blur)",
+      k: [[1, 2, 1], [2, 4, 2], [1, 2, 1]],
+      div: 16,
+      abs: false,
+      desc: "所有權重皆為正（總和 16 並除以 16 取加權平均），能有效濾除高頻雜訊與顆粒感，代價是物件邊緣會略微柔和模糊。",
+      formula: "Weighted Avg(3×3) / 16 → 抑制雜訊平滑"
+    }
+  };
+
+  let mode = "sobelY";
+
+  const drawGrid = (svg, mat, maxVal) => {
+    const n = mat.length;
+    const cell = 38, pad = 10, size = n * cell + pad * 2;
+    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+    let html = "";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const v = mat[r][c];
+        const norm = Math.max(0, Math.min(1, v / maxVal));
+        const g = Math.round(norm * 235 + 15);
+        const textCol = norm > 0.55 ? "#111827" : "#F3F4F6";
+        html += `
+          <rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell - 2}" height="${cell - 2}" rx="4"
+                fill="rgb(${g}, ${g}, ${g})" stroke="rgba(128,128,128,0.28)" stroke-width="1"/>
+          <text x="${pad + c * cell + (cell - 2) / 2}" y="${pad + r * cell + (cell - 2) / 2 + 4}"
+                text-anchor="middle" font-size="10" font-family="var(--font-mono)" font-weight="600" fill="${textCol}">${Math.round(v)}</text>
+        `;
+      }
+    }
+    svg.innerHTML = html;
+  };
+
+  const render = () => {
+    const cfg = kernels[mode];
+    kernelGrid.innerHTML = cfg.k.flat().map(val => {
+      const cls = val > 0 ? "pos" : val < 0 ? "neg" : "";
+      return `<div class="kernel-cell ${cls}">${val > 0 ? "+" + val : val}</div>`;
+    }).join("");
+
+    // Compute 4x4 output feature map (valid padding, stride 1)
+    const out = [];
+    let maxOut = 1;
+    for (let r = 0; r < 4; r++) {
+      const row = [];
+      for (let c = 0; c < 4; c++) {
+        let sum = 0;
+        for (let kr = 0; kr < 3; kr++) {
+          for (let kc = 0; kc < 3; kc++) {
+            sum += img[r + kr][c + kc] * cfg.k[kr][kc];
+          }
+        }
+        let val = sum / cfg.div;
+        if (cfg.abs) val = Math.abs(val);
+        val = Math.max(0, Math.min(255, val));
+        if (val > maxOut) maxOut = val;
+        row.push(val);
+      }
+      out.push(row);
+    }
+
+    drawGrid(inSvg, img, 255);
+    drawGrid(outSvg, out, Math.max(255, maxOut));
+
+    comm.innerHTML = `
+      <div>
+        <h4>${cfg.name}</h4>
+        <p>${cfg.desc}</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+        <div class="formula-chip">${cfg.formula}</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">
+          真實 CNN 不需要人工手寫這些數字，而是透過反向傳播「自動學出」數百組最有效的卷積核權重。
+        </div>
+      </div>
+    `;
+  };
+
+  btns.forEach(b => {
+    b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      mode = b.dataset.convMode;
+      render();
+    });
+  });
+
+  render();
+}
+
+/* ==========================================================================
+   18. CV Deep-Dive: IoU (Intersection over Union) Interactive Simulator
+   ========================================================================== */
+function initIouSimulator() {
+  const slider = document.getElementById("iouSlider");
+  const valSpan = document.getElementById("iouVal");
+  const svg = document.getElementById("iouSvg");
+  const comm = document.getElementById("iouCommentary");
+  if (!slider || !valSpan || !svg || !comm) return;
+
+  const render = () => {
+    const dx = parseInt(slider.value, 10);
+    const dy = Math.round(dx * 0.28);
+
+    // Ground Truth box (x, y, w, h)
+    const gt = { x: 185, y: 42, w: 150, h: 120 };
+    // Predicted box shifted by (dx, dy)
+    const pr = { x: gt.x + dx, y: gt.y + dy, w: 150, h: 120 };
+
+    const ix1 = Math.max(gt.x, pr.x);
+    const iy1 = Math.max(gt.y, pr.y);
+    const ix2 = Math.min(gt.x + gt.w, pr.x + pr.w);
+    const iy2 = Math.min(gt.y + gt.h, pr.y + pr.h);
+
+    const iw = Math.max(0, ix2 - ix1);
+    const ih = Math.max(0, iy2 - iy1);
+    const inter = iw * ih;
+    const areaGt = gt.w * gt.h;
+    const areaPr = pr.w * pr.h;
+    const union = areaGt + areaPr - inter;
+    const iou = union > 0 ? inter / union : 0;
+
+    valSpan.textContent = `IoU = ${iou.toFixed(2)}`;
+
+    const W = 620, H = 225;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `
+      <!-- Subtle background grid -->
+      <rect x="20" y="14" width="580" height="196" rx="12" fill="rgba(128,128,128,0.04)" stroke="currentColor" stroke-opacity="0.1"/>
+      <!-- Simulated Target Object Silhouette -->
+      <circle cx="${gt.x + gt.w / 2}" cy="${gt.y + gt.h / 2}" r="42" fill="rgba(13,148,136,0.12)" stroke="rgba(13,148,136,0.35)" stroke-dasharray="4 3"/>
+      <text x="${gt.x + gt.w / 2}" y="${gt.y + gt.h / 2 + 4}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.55">目標物件</text>
+
+      <!-- Intersection Area -->
+      ${iw > 0 && ih > 0 ? `
+        <rect x="${ix1}" y="${iy1}" width="${iw}" height="${ih}" fill="rgba(99,102,241,0.28)" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="3 3"/>
+      ` : ""}
+
+      <!-- Ground Truth Box -->
+      <rect x="${gt.x}" y="${gt.y}" width="${gt.w}" height="${gt.h}" rx="4" fill="none" stroke="#0D9488" stroke-width="2.6"/>
+      <rect x="${gt.x}" y="${gt.y - 20}" width="114" height="20" rx="4" fill="#0D9488"/>
+      <text x="${gt.x + 57}" y="${gt.y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Ground Truth (GT)</text>
+
+      <!-- Predicted Box -->
+      <rect x="${pr.x}" y="${pr.y}" width="${pr.w}" height="${pr.h}" rx="4" fill="none" stroke="#E11D48" stroke-width="2.6"/>
+      <rect x="${pr.x + pr.w - 110}" y="${pr.y + pr.h + 2}" width="110" height="20" rx="4" fill="#E11D48"/>
+      <text x="${pr.x + pr.w - 55}" y="${pr.y + pr.h + 16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Prediction (Pred)</text>
+    `;
+
+    let statusTitle, statusDesc, badge;
+    if (iou >= 0.75) {
+      badge = "✅ 嚴格高精度匹配 (IoU ≥ 0.75)";
+      statusDesc = "預測框幾乎完美貼合真實目標，無論在嚴格的 mAP@0.75 評估或自駕車/醫療定位任務中皆屬於高品質 True Positive (TP)。";
+    } else if (iou >= 0.50) {
+      badge = "🟡 合格偵測門檻 (0.50 ≤ IoU < 0.75)";
+      statusDesc = "達到 PASCAL VOC / COCO mAP@0.5 的基本合格線（TP），多數日常物體偵測已可使用，但若為精密機械手臂夾取仍需更緊緻的邊界框迴歸。";
+    } else {
+      badge = "❌ 定位偏移過大 (IoU < 0.50 → 判定為 FP 誤檢)";
+      statusDesc = "雖然預測框可能標對了類別，但位置重疊度低於 0.50 門檻，在標準物件偵測基準中會被判定為 False Positive（假陽性誤檢）並同時記一次漏檢！";
+    }
+
+    comm.innerHTML = `
+      <div>
+        <h4>${badge}</h4>
+        <p>${statusDesc}</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+        <div class="formula-chip">IoU = ${inter.toLocaleString()} ÷ ${union.toLocaleString()} = ${(iou * 100).toFixed(1)}%</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">
+          COCO 基準核心指標 <strong>mAP@0.5:0.95</strong> 會從 IoU 0.50 到 0.95 每隔 0.05 取平均，全面考驗定位精準度。
+        </div>
+      </div>
+    `;
+  };
+
+  slider.addEventListener("input", render);
+  render();
 }

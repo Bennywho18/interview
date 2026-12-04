@@ -33,6 +33,10 @@
   --llm-soft: rgba(217, 119, 6, 0.11);
   --llm-border: rgba(217, 119, 6, 0.30);
 
+  --cv-color: #E11D48;       /* Rose: Computer Vision */
+  --cv-soft: rgba(225, 29, 72, 0.10);
+  --cv-border: rgba(225, 29, 72, 0.28);
+
   --ai-color: #334155;
 
   /* Shadows & Radii */
@@ -83,6 +87,10 @@
   --llm-accent: #FB923C;
   --llm-soft: rgba(251, 191, 36, 0.13);
   --llm-border: rgba(251, 191, 36, 0.32);
+
+  --cv-color: #FB7185;
+  --cv-soft: rgba(251, 113, 133, 0.13);
+  --cv-border: rgba(251, 113, 133, 0.32);
 
   --ai-color: #94A3B8;
 
@@ -292,6 +300,7 @@ button {
 
 .section-eyebrow.ml { color: var(--ml-color); }
 .section-eyebrow.dl { color: var(--dl-color); }
+.section-eyebrow.cv { color: var(--cv-color); }
 .section-eyebrow.llm { color: var(--llm-color); }
 
 .section-eyebrow::before {
@@ -358,6 +367,7 @@ button {
 
 .pill-ml { background: var(--ml-soft); color: var(--ml-color); border-color: var(--ml-border); }
 .pill-dl { background: var(--dl-soft); color: var(--dl-color); border-color: var(--dl-border); }
+.pill-cv { background: var(--cv-soft); color: var(--cv-color); border-color: var(--cv-border); }
 .pill-llm { background: var(--llm-soft); color: var(--llm-color); border-color: var(--llm-border); }
 .pill-neutral { background: var(--bg-surface); color: var(--text-secondary); border-color: var(--border-subtle); }
 
@@ -1231,6 +1241,7 @@ button {
 
 .col-ml { color: var(--ml-color); }
 .col-dl { color: var(--dl-color); }
+.col-cv { color: var(--cv-color); }
 .col-llm { color: var(--llm-color); }
 
 /* Decision Advisor */
@@ -1490,6 +1501,7 @@ button {
 
 .pipe-step.ml .step-idx { background: var(--ml-color); }
 .pipe-step.dl .step-idx { background: var(--dl-color); }
+.pipe-step.cv .step-idx { background: var(--cv-color); }
 .pipe-step.llm .step-idx { background: var(--llm-color); }
 
 .pipe-step h4 {
@@ -1602,6 +1614,7 @@ button {
 }
 
 .styled-range.ml { accent-color: var(--ml-color); }
+.styled-range.cv { accent-color: var(--cv-color); }
 .styled-range.llm { accent-color: var(--llm-color); }
 
 .value-readout {
@@ -1629,6 +1642,7 @@ button {
 
 .chart-commentary.ml { border-left-color: var(--ml-color); }
 .chart-commentary.dl { border-left-color: var(--dl-color); }
+.chart-commentary.cv { border-left-color: var(--cv-color); }
 .chart-commentary.llm { border-left-color: var(--llm-color); }
 
 .chart-commentary h4 {
@@ -1772,5 +1786,66 @@ button {
 
   .section {
     padding: 58px 0;
+  }
+}
+
+/* ==========================================================================
+   Computer Vision Interactive Labs & Supplemental Grids
+   ========================================================================== */
+.cv-conv-stage {
+  display: grid;
+  grid-template-columns: 1fr auto 0.85fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cv-conv-op {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cv-color);
+  text-align: center;
+}
+
+.kernel-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 190px;
+  margin: 12px auto 6px;
+}
+
+.kernel-cell {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 10px 4px;
+  border-radius: 8px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.kernel-cell.pos {
+  background: var(--cv-soft);
+  border-color: var(--cv-border);
+  color: var(--cv-color);
+}
+
+.kernel-cell.neg {
+  background: var(--dl-soft);
+  border-color: var(--dl-border);
+  color: var(--dl-color);
+}
+
+@media (max-width: 960px) {
+  .cv-conv-stage {
+    grid-template-columns: 1fr;
+  }
+  .cv-conv-op {
+    transform: rotate(90deg);
+    margin: 2px 0;
   }
 }

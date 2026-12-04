@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 知識圖譜｜機器學習・深度學習・大型語言模型完整指南</title>
-  <meta name="description" content="整理自網路權威資料與前沿研究，以互動圖表、視覺圖解與架構實驗室全面解析機器學習 (ML)、深度學習 (DL) 與大型語言模型 (LLM) 的演進與應用。" />
+  <title>AI 知識圖譜｜機器學習・深度學習・影像辨識・大型語言模型完整指南</title>
+  <meta name="description" content="整理自網路權威資料與前沿研究，以互動圖表、視覺圖解與架構實驗室全面解析機器學習 (ML)、深度學習 (DL)、影像辨識 (CV) 與大型語言模型 (LLM) 的演進與應用。" />
 
   <!-- Typography: Graceful fallback to system CJK fonts if offline -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,6 +29,7 @@
         <li><a href="#hierarchy">總覽關係</a></li>
         <li><a href="#deep-ml">機器學習詳解</a></li>
         <li><a href="#deep-dl">深度學習詳解</a></li>
+        <li><a href="#deep-cv">影像辨識詳解</a></li>
         <li><a href="#deep-llm">LLM 詳解</a></li>
         <li><a href="#analytics">實證數據</a></li>
         <li><a href="#timeline">演進史</a></li>
@@ -57,13 +58,14 @@
             <div class="hero-badges">
               <span class="pill pill-ml">Machine Learning</span>
               <span class="pill pill-dl">Deep Learning</span>
+              <span class="pill pill-cv">Computer Vision</span>
               <span class="pill pill-llm">Large Language Models</span>
               <span class="pill pill-neutral">2026 前沿整理</span>
             </div>
 
             <h1 class="hero-title">
               從統計規律到自主推理：<br />
-              <span class="gradient-text">ML・DL・LLM 完整知識圖譜</span>
+              <span class="gradient-text">ML・DL・CV・LLM 完整知識圖譜</span>
             </h1>
 
             <p class="hero-subtitle">
@@ -337,6 +339,40 @@
           </div>
         </div>
 
+        <!-- ML Metrics, Regularization & Drift Supplement -->
+        <div class="pipeline-box reveal">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;">
+            <h3 style="margin:0; font-size:1.15rem;">📐 機器學習實戰核心：評估指標、正則化與資料漂移</h3>
+            <span style="font-size:0.82rem; color:var(--text-muted);">面試與上線必考：選對指標與正則化方法，決定模型能否真正創造商業價值</span>
+          </div>
+          <div class="paradigm-grid" style="margin-top:16px; margin-bottom:0;">
+            <article class="paradigm-card">
+              <span class="p-num">METRIC 01</span>
+              <h4>混淆矩陣與分類指標</h4>
+              <p>類別不平衡時不可只看 Accuracy。<strong>Precision（精確率）</strong>避免誤殺正常客群；<strong>Recall（召回率）</strong>確保不漏抓詐欺或病灶；<strong>F1-Score</strong> 與 <strong>ROC-AUC</strong> 則衡量整體排序與權衡表現。</p>
+              <div class="paradigm-meta">關鍵：詐欺偵測重 Recall｜垃圾信重 Precision</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">METRIC 02</span>
+              <h4>迴歸誤差：MAE vs RMSE</h4>
+              <p><strong>MAE（平均絕對誤差）</strong>對所有誤差一視同仁，抗極端離群值；<strong>RMSE（均方根誤差）</strong>將大誤差平方放大，適合對大幅偏離零容忍的庫存與金融預測。</p>
+              <div class="paradigm-meta">補充：R² 決定係數衡量模型解釋變異比例</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">REGULARIZATION</span>
+              <h4>L1 (Lasso) vs L2 (Ridge)</h4>
+              <p>為防止模型權重過大導致過擬合，<strong>L1 正則化</strong>在損失中加入權重絕對值總和，能將無用特徵權重歸零達成自動篩選；<strong>L2 正則化</strong>加入平方和，使權重平滑分散。</p>
+              <div class="paradigm-meta">實務：ElasticNet 結合 L1 + L2 優勢</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">PRODUCTION</span>
+              <h4>交叉驗證與漂移監控</h4>
+              <p>訓練期以 <strong>K-Fold 交叉驗證</strong>確保超參數穩健；模型上線後須持續監控輸入特徵分佈改變（<strong>Data Drift</strong>）與特徵—標籤因果關係改變（<strong>Concept Drift</strong>）。</p>
+              <div class="paradigm-meta">指標：PSI（群體穩定性指標）預警重訓</div>
+            </article>
+          </div>
+        </div>
+
         <!-- Interactive Chart 1: Bias-Variance & Overfitting Simulator -->
         <div class="explainer-card reveal">
           <div class="explainer-header">
@@ -528,6 +564,40 @@
           <div class="chart-commentary dl" id="actCommentary"></div>
         </div>
 
+        <!-- DL Normalization, Regularization & Deployment Supplement -->
+        <div class="pipeline-box reveal">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;">
+            <h3 style="margin:0; font-size:1.15rem;">🛡️ 深層網路穩定與落地：正規化、正則化與模型壓縮</h3>
+            <span style="font-size:0.82rem; color:var(--text-muted);">讓百層神經網路穩定收斂，並能壓縮部署到手機與邊緣晶片的關鍵工程技術</span>
+          </div>
+          <div class="paradigm-grid" style="margin-top:16px; margin-bottom:0;">
+            <article class="paradigm-card">
+              <span class="p-num">NORMALIZATION</span>
+              <h4>BatchNorm vs LayerNorm</h4>
+              <p><strong>BatchNorm</strong> 沿同一批次（Batch）計算均值與變異數，是 CNN 加速收斂的標準配備；<strong>LayerNorm</strong> 與 <strong>RMSNorm</strong> 則沿單一樣本特徵維度正規化，不受 Batch Size 限制，成為 Transformer / LLM 的標配。</p>
+              <div class="paradigm-meta">作用：緩解內部協變量偏移，穩定梯度流</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">GENERALIZATION</span>
+              <h4>Dropout 與 AdamW 衰減</h4>
+              <p><strong>Dropout</strong> 在訓練期隨機將部分神經元輸出歸零，強迫網路不依賴單一路徑；<strong>AdamW</strong> 則將權重衰減（Weight Decay）與動量自適應學習率解耦，大幅提升深層模型泛化力。</p>
+              <div class="paradigm-meta">技巧：推論階段自動關閉 Dropout</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">LR SCHEDULE</span>
+              <h4>Warmup 與餘弦退火排程</h4>
+              <p>訓練初期權重隨機，直接用大學習率易梯度爆炸，因此先以 <strong>Linear Warmup</strong> 緩步升溫，再透過 <strong>Cosine Annealing</strong> 平滑降低學習率，讓參數精準落入平坦且泛化佳的損失極小值。</p>
+              <div class="paradigm-meta">搭配：梯度裁切（Gradient Clipping）防發散</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">EDGE DEPLOYMENT</span>
+              <h4>遷移學習與模型壓縮</h4>
+              <p>利用 <strong>Transfer Learning</strong> 凍結預訓練骨幹僅微調最後幾層，大幅減少標註需求；部署前再經 <strong>量化（FP16 / INT8）</strong>、<strong>剪枝（Pruning）</strong> 與 <strong>知識蒸餾（Distillation）</strong> 縮小體積並加速推論。</p>
+              <div class="paradigm-meta">成效：推論速度常可提升 2×–4×</div>
+            </article>
+          </div>
+        </div>
+
         <!-- Interactive Architecture Switcher -->
         <div class="reveal" id="architectures">
           <div style="margin-bottom:18px;">
@@ -553,12 +623,214 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 5: DEEP DIVE — LARGE LANGUAGE MODELS (LLM)
+         SECTION 5: DEEP DIVE — COMPUTER VISION & IMAGE RECOGNITION (CV)
          ==================================================================== -->
-    <section class="section" id="deep-llm">
+    <section class="section" id="deep-cv">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow llm">05 / Large Language Models Deep Dive</div>
+          <div class="section-eyebrow cv">05 / Computer Vision &amp; Image Recognition</div>
+          <h2 class="section-title">深入影像辨識與電腦視覺：從卷積特徵、物件偵測到萬物分割</h2>
+          <p class="section-desc">
+            電腦如何「看懂」由數百萬個 RGB 像素構成的矩陣？從早期手工邊緣濾波器、卷積神經網路（CNN）階層表徵，到結合 YOLO 即時偵測、Vision Transformer 全域感知與 SAM 零樣本分割，影像辨識已成為自駕車、智慧製造 AOI 與醫療判讀的核心視覺引擎。
+          </p>
+        </div>
+
+        <!-- 4 Core CV Tasks -->
+        <div class="paradigm-grid reveal">
+          <article class="paradigm-card">
+            <span class="p-num">CV TASK 01</span>
+            <h4>影像分類 Classification</h4>
+            <p>判斷整張影像屬於哪一個或多個類別（例如「良品的晶片」或「肺炎 X 光片」），是所有視覺骨幹網路（Backbone）的基礎預訓練任務。</p>
+            <div class="paradigm-meta">代表：ResNet、ConvNeXt、ViT｜指標：Top-1 / Top-5 Acc</div>
+          </article>
+
+          <article class="paradigm-card">
+            <span class="p-num">CV TASK 02</span>
+            <h4>物件偵測 Object Detection</h4>
+            <p>不僅分辨物體是什麼，還要精準預測其位置邊界框（Bounding Box）。分為高精度的兩階段（Two-Stage）與兼顧即時性的單階段（One-Stage）架構。</p>
+            <div class="paradigm-meta">代表：Faster R-CNN、YOLO 系列、DETR｜指標：mAP、FPS</div>
+          </article>
+
+          <article class="paradigm-card">
+            <span class="p-num">CV TASK 03</span>
+            <h4>語意與實例分割 Segmentation</h4>
+            <p>將分類細緻到「每一個像素點」，區分背景、道路或個別細胞輪廓。語意分割不區分同類個體；實例分割則為每個獨立物件繪製專屬遮罩（Mask）。</p>
+            <div class="paradigm-meta">代表：U-Net、Mask R-CNN、SAM 2｜指標：mIoU、Dice</div>
+          </article>
+
+          <article class="paradigm-card">
+            <span class="p-num">CV TASK 04</span>
+            <h4>多模態視覺與生成 VLM &amp; Diffusion</h4>
+            <p>透過對比學習對齊影像與文字語意空間，實現無需重新訓練即可辨識新類別的「零樣本視覺理解」，以及從雜訊逐步去噪生成高畫質影像。</p>
+            <div class="paradigm-meta">代表：CLIP、DINOv2、Diffusion、VLM｜指標：FID、Zero-Shot</div>
+          </article>
+        </div>
+
+        <!-- End-to-End CV Pipeline -->
+        <div class="pipeline-box reveal">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;">
+            <h3 style="margin:0; font-size:1.15rem;">📷 現代影像辨識專案五階段管線（End-to-End CV Pipeline）</h3>
+            <span style="font-size:0.82rem; color:var(--text-muted);">從光學取像、資料增強到邊緣端 TensorRT 即時推論</span>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipe-step cv">
+              <span class="step-idx">1</span>
+              <h4>採集與資料增強</h4>
+              <p>透過翻轉、旋轉、亮度對比擾動、MixUp 與 Mosaic 拼貼增強資料多樣性，抵禦環境光源與視角變化。</p>
+            </div>
+            <div class="pipe-step cv">
+              <span class="step-idx">2</span>
+              <h4>標註與類別平衡</h4>
+              <p>依任務建立 COCO / YOLO 標註框或多邊形遮罩，針對罕見瑕疵採用過採樣與 Focal Loss 解決長尾分布。</p>
+            </div>
+            <div class="pipe-step cv">
+              <span class="step-idx">3</span>
+              <h4>骨幹特徵與金字塔</h4>
+              <p>載入 ImageNet 預訓練骨幹（ResNet / ViT），並搭配 FPN 特徵金字塔融合高低解析度特徵以偵測大小目標。</p>
+            </div>
+            <div class="pipe-step cv">
+              <span class="step-idx">4</span>
+              <h4>任務頭與 NMS 後處理</h4>
+              <p>輸出類別信心分數與邊界框座標，再以非極大值抑制（NMS）去除高度重疊的冗餘預測框。</p>
+            </div>
+            <div class="pipe-step cv">
+              <span class="step-idx">5</span>
+              <h4>量化與邊緣加速部署</h4>
+              <p>匯出為 ONNX 並以 TensorRT / OpenVINO 進行 FP16 / INT8 量化編譯，確保產線或車載端達標即時 FPS。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive CV Lab 1: Convolution Kernel & Feature Map -->
+        <div class="explainer-card reveal">
+          <div class="explainer-header">
+            <div>
+              <span class="pill pill-cv" style="margin-bottom:8px;">互動實驗室 05｜卷積視覺本質</span>
+              <h3>卷積核（Convolution Kernel）如何從像素萃取特徵？</h3>
+              <p>切換下方四種經典 3×3 濾波器，即時觀察卷積核如何掃描 6×6 輸入灰階像素並計算出 4×4 特徵圖（Feature Map）：</p>
+            </div>
+            <div class="segmented-control">
+              <button class="seg-btn active" data-conv-mode="sobelY" type="button">水平邊緣 Sobel-Y</button>
+              <button class="seg-btn" data-conv-mode="sobelX" type="button">垂直邊緣 Sobel-X</button>
+              <button class="seg-btn" data-conv-mode="sharpen" type="button">銳化濾波 Sharpen</button>
+              <button class="seg-btn" data-conv-mode="blur" type="button">高斯平滑 Blur</button>
+            </div>
+          </div>
+
+          <div class="cv-conv-stage">
+            <div class="mini-chart-panel">
+              <div class="mini-chart-title">輸入影像像素矩陣 (6×6)<span>Input Grayscale</span></div>
+              <svg id="convInputSvg" width="100%" role="img" aria-label="6x6 輸入影像灰階像素矩陣"></svg>
+            </div>
+            <div class="cv-conv-op">∗</div>
+            <div class="mini-chart-panel" style="text-align:center;">
+              <div class="mini-chart-title" style="justify-content:center;">3×3 卷積核 (Kernel)</div>
+              <div class="kernel-matrix" id="convKernelGrid"></div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:8px;">Stride = 1, Padding = 0</div>
+            </div>
+            <div class="cv-conv-op">=</div>
+            <div class="mini-chart-panel">
+              <div class="mini-chart-title">輸出特徵圖 (4×4)<span>Feature Map</span></div>
+              <svg id="convOutputSvg" width="100%" role="img" aria-label="卷積運算後產生的 4x4 特徵圖"></svg>
+            </div>
+          </div>
+
+          <div class="chart-commentary cv" id="convCommentary"></div>
+        </div>
+
+        <!-- Interactive CV Lab 2: IoU & Detection Threshold Simulator -->
+        <div class="explainer-card reveal">
+          <div class="explainer-header">
+            <div>
+              <span class="pill pill-cv" style="margin-bottom:8px;">互動實驗室 06｜物件偵測核心指標</span>
+              <h3>交併比（IoU）與預測框重疊度動態模擬器</h3>
+              <p>拖動滑桿調整「模型預測框（紅框）」相對於「真實標註框（青框）」的偏移量，即時計算 <strong>IoU = 交集面積 ÷ 聯集面積</strong> 與 mAP 判定結果：</p>
+            </div>
+          </div>
+
+          <div class="control-strip">
+            <div class="slider-group">
+              <label for="iouSlider">預測框水平偏移距離（模擬定位精準度）：</label>
+              <input type="range" id="iouSlider" class="styled-range cv" min="0" max="110" step="2" value="24" />
+              <span class="value-readout" id="iouVal">IoU = 0.62</span>
+            </div>
+          </div>
+
+          <div class="mini-chart-panel" style="margin-bottom:20px;">
+            <div class="mini-chart-title">
+              Ground Truth（青框）vs Prediction（紅框）重疊幾何視覺化
+              <span>淺紫＝交集面積 (Intersection)</span>
+            </div>
+            <svg id="iouSvg" width="100%" role="img" aria-label="物件偵測邊界框交併比 IoU 互動視覺化圖"></svg>
+          </div>
+
+          <div class="chart-commentary cv" id="iouCommentary"></div>
+        </div>
+
+        <!-- CV Architecture Comparison Table -->
+        <div class="chart-card reveal">
+          <div class="chart-header">
+            <div>
+              <span class="pill pill-cv" style="margin-bottom:8px;">視覺架構演進</span>
+              <h3>五大主流影像辨識架構對照總覽</h3>
+              <p>從局部卷積歸納偏置走向全域自注意力與萬物零樣本分割</p>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="compare-table" style="min-width:100%; font-size:0.84rem;">
+              <thead>
+                <tr>
+                  <th>架構家族</th>
+                  <th>核心運作機制</th>
+                  <th>推論速度與算力</th>
+                  <th>最適合的實務場景</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ResNet / ConvNeXt</strong></td>
+                  <td>卷積核權重共享 + 殘差跳躍連接，具備平移不變性與優異局部紋理抽取力。</td>
+                  <td>極快、記憶體佔用低，極易量化部署。</td>
+                  <td>工業品管分類、醫療掃描特徵骨幹、邊緣端裝置。</td>
+                </tr>
+                <tr>
+                  <td><strong>Faster R-CNN（兩階段）</strong></td>
+                  <td>先由 RPN 生成候選區域，再對每個候選框進行精細分類與邊界迴歸。</td>
+                  <td>較慢（約 5–15 FPS），計算量較高。</td>
+                  <td>高精密衛星航照、小目標密集檢測、不要求即時的離線分析。</td>
+                </tr>
+                <tr>
+                  <td><strong>YOLO 系列（單階段）</strong></td>
+                  <td>將影像切為網格，單次前向傳播直接預測所有類別與邊界框（搭配 NMS 或端對端無 NMS）。</td>
+                  <td>極快（30–150+ FPS），即時性王者。</td>
+                  <td>自駕車道路感知、智慧工廠 AOI 產線即時瑕疵偵測、安防監控。</td>
+                </tr>
+                <tr>
+                  <td><strong>ViT / Swin Transformer</strong></td>
+                  <td>將影像切分為 16×16 Patch 詞元，利用自注意力機制捕捉跨全圖的長距離結構關聯。</td>
+                  <td>大規模資料下擴展性極佳，推論算力需求較高。</td>
+                  <td>大型基礎視覺模型骨幹、多模態 VLM 視覺編碼器。</td>
+                </tr>
+                <tr>
+                  <td><strong>SAM 2 / CLIP（基礎視覺）</strong></td>
+                  <td>支援點/框提示的零樣本萬物分割（SAM），以及圖文對比零樣本檢索對齊（CLIP）。</td>
+                  <td>支援提示詞互動與跨類別泛化，免重訓適應新物件。</td>
+                  <td>自動化影像標註輔助、跨模態以圖搜圖、影片物件追蹤。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: DEEP DIVE — LARGE LANGUAGE MODELS (LLM)
+         ==================================================================== -->
+    <section class="section section-alt" id="deep-llm">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow llm">06 / Large Language Models Deep Dive</div>
           <h2 class="section-title">深入大型語言模型：訓練生命週期、機率生成與推理時代</h2>
           <p class="section-desc">
             大型語言模型本質上是一個「在超高維語意空間預測下一個詞元」的機率引擎，卻在規模突破臨界點、歷經指令微調與強化學習對齊後，湧現出驚人的世界知識、寫作編程與多步驟邏輯推理能力。
@@ -719,6 +991,40 @@
           </div>
         </div>
 
+        <!-- LLM Engineering Supplement: Prompting, KV Cache, LoRA/Quantization, Agent -->
+        <div class="pipeline-box reveal">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px;">
+            <h3 style="margin:0; font-size:1.15rem;">⚡ LLM 工程實戰核心：提示工程、KV Cache、量化微調與 Agent</h3>
+            <span style="font-size:0.82rem; color:var(--text-muted);">將大模型從「能聊天」推進到「低延遲、可整合系統、低成本部署」的關鍵技術</span>
+          </div>
+          <div class="paradigm-grid" style="margin-top:16px; margin-bottom:0;">
+            <article class="paradigm-card">
+              <span class="p-num">PROMPTING</span>
+              <h4>提示工程與結構化輸出</h4>
+              <p>結合 <strong>System Prompt</strong> 角色約束、<strong>Few-Shot 少樣本示範</strong>與 <strong>JSON Schema / Function Calling</strong>，讓非確定性的文字生成能穩定對接後端資料庫與 API。</p>
+              <div class="paradigm-meta">原則：明確邊界條件 + 強制引用來源</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">INFERENCE SPEED</span>
+              <h4>KV Cache 與 PagedAttention</h4>
+              <p>自回歸生成每多一個字都須存取歷史詞元。透過快取先前計算過的 Key / Value 矩陣（<strong>KV Cache</strong>）與分頁記憶體管理，大幅降低長上下文推論延遲與顯存浪費。</p>
+              <div class="paradigm-meta">瓶頸：Prefill 吃算力｜Decode 吃記憶體頻寬</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">PEFT &amp; QUANTIZATION</span>
+              <h4>LoRA / QLoRA 與權重量化</h4>
+              <p><strong>LoRA</strong> 凍結原始百億參數，僅訓練不到 1% 的低秩旁路矩陣；搭配 <strong>4-bit QLoRA / AWQ / GGUF</strong> 量化，讓單張消費級顯示卡也能微調與運行 7B–70B 模型。</p>
+              <div class="paradigm-meta">優勢：顯存需求驟降 70% 以上</div>
+            </article>
+            <article class="paradigm-card">
+              <span class="p-num">AGENTIC WORKFLOW</span>
+              <h4>AI Agent 代理與工具協議</h4>
+              <p>以 <strong>ReAct（推理–行動–觀察）</strong>迴圈為核心，透過標準化工具協議（如 <strong>MCP</strong>）讓模型自主查詢資料庫、執行程式沙盒、呼叫外部 API 並進行多輪自我修正。</p>
+              <div class="paradigm-meta">演進：單輪問答 → 多步驟自主協作</div>
+            </article>
+          </div>
+        </div>
+
         <!-- Interactive Self-Attention Lab (Integrated seamlessly into LLM Chapter) -->
         <div class="attention-lab reveal" id="attention-lab">
           <div class="attention-controls">
@@ -746,10 +1052,10 @@
     <!-- ====================================================================
          SECTION 6: QUANTITATIVE DATA VISUALIZATION & BENCHMARKS
          ==================================================================== -->
-    <section class="section section-alt" id="analytics">
+    <section class="section" id="analytics">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow">06 / Empirical Data &amp; Benchmarks</div>
+          <div class="section-eyebrow">07 / Empirical Data &amp; Benchmarks</div>
           <h2 class="section-title">實證數據圖表：算力爆發、能力雷達與基準躍升</h2>
           <p class="section-desc">
             彙整 Epoch AI 算力追蹤資料與經典論文數據，視覺化呈現 2012 至 2026 年間 AI 訓練規模如何跨越八個數量級，以及評測標準為何從 MMLU 邁向博士級難題 GPQA。
@@ -876,10 +1182,10 @@
     <!-- ====================================================================
          SECTION 7: FILTERABLE HISTORICAL TIMELINE (1943 - 2026)
          ==================================================================== -->
-    <section class="section" id="timeline">
+    <section class="section section-alt" id="timeline">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow">07 / Historical Milestones</div>
+          <div class="section-eyebrow">08 / Historical Milestones</div>
           <h2 class="section-title">八十三年智慧演進里程碑（1943 – 2026）</h2>
           <p class="section-desc">
             透過分類篩選器，回顧關鍵論文、演算法與指標模型如何一步步將數學理論化為改變全球產業的基礎設施。
@@ -887,9 +1193,10 @@
         </div>
 
         <div class="filter-bar reveal">
-          <button class="filter-btn active" data-filter="all" type="button">全部里程碑 (12)</button>
+          <button class="filter-btn active" data-filter="all" type="button">全部里程碑 (17)</button>
           <button class="filter-btn" data-filter="ml" type="button">機器學習 ML</button>
           <button class="filter-btn" data-filter="dl" type="button">深度學習 DL</button>
+          <button class="filter-btn" data-filter="cv" type="button">影像辨識 CV</button>
           <button class="filter-btn" data-filter="llm" type="button">大型語言模型 LLM</button>
         </div>
 
@@ -900,10 +1207,10 @@
     <!-- ====================================================================
          SECTION 8: FULL COMPARISON MATRIX & INTERACTIVE DECISION ADVISOR
          ==================================================================== -->
-    <section class="section section-alt" id="comparison">
+    <section class="section" id="comparison">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow">08 / Side-by-Side Comparison &amp; Selection</div>
+          <div class="section-eyebrow">09 / Side-by-Side Comparison &amp; Selection</div>
           <h2 class="section-title">全方位規格對照與實務選型指南</h2>
           <p class="section-desc">
             不是每個問題都需要動用千億參數大模型。下表清楚列出三者在資料、特徵工程、硬體成本與場景上的權衡，並提供互動選型建議器。
@@ -914,48 +1221,55 @@
           <table class="compare-table">
             <thead>
               <tr>
-                <th style="width:16%;">比較維度</th>
-                <th class="col-ml" style="width:28%;">機器學習 (ML)</th>
-                <th class="col-dl" style="width:28%;">深度學習 (DL)</th>
-                <th class="col-llm" style="width:28%;">大型語言模型 (LLM)</th>
+                <th style="width:14%;">比較維度</th>
+                <th class="col-ml" style="width:21.5%;">機器學習 (ML)</th>
+                <th class="col-dl" style="width:21.5%;">深度學習 (DL)</th>
+                <th class="col-cv" style="width:21.5%;">影像辨識 (CV)</th>
+                <th class="col-llm" style="width:21.5%;">大型語言模型 (LLM)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>核心定義</strong></td>
                 <td>從結構化與半結構化資料學習統計規律，進行數值預測或分類。</td>
-                <td>透過多層類神經網路處理複雜非結構化資料並自動提取高維特徵。</td>
-                <td>基於 Transformer 的超大規模深度學習模型，專精語言理解、生成與推理。</td>
+                <td>透過多層類神經網路處理非結構化資料並自動提取高維特徵。</td>
+                <td>專精於從像素矩陣或視訊流中進行分類、定位偵測與像素級分割。</td>
+                <td>基於 Transformer 的超大規模基礎模型，專精語言理解與推理。</td>
               </tr>
               <tr>
                 <td><strong>資料規模依賴</strong></td>
                 <td>中小型資料集（數千至百萬筆）即可達到優異成效。</td>
                 <td>高度依賴大量標註或未標註資料（數十萬至數億樣本）。</td>
-                <td>需要 PB 級網路文本、書籍、程式碼與高品質合成資料（數十兆詞元）。</td>
+                <td>依賴預訓練骨幹（ImageNet）搭配數千至數萬張標註影像微調。</td>
+                <td>需要 PB 級網路文本、程式碼與高品質合成資料（數十兆詞元）。</td>
               </tr>
               <tr>
                 <td><strong>特徵工程</strong></td>
-                <td><strong>人工主導：</strong>需由領域專家設計欄位與衍生指標，可解釋性極高。</td>
+                <td><strong>人工主導：</strong>由領域專家設計欄位與衍生指標，可解釋性高。</td>
                 <td><strong>自動學習：</strong>端對端由神經網路自動發掘空間或時序特徵。</td>
-                <td><strong>自動且具語境：</strong>無須手工特徵，直接透過提示詞或少量範例適應新任務。</td>
+                <td><strong>空間階層特徵：</strong>從邊緣、紋理自動組合成物件局部與全域語意。</td>
+                <td><strong>語境學習：</strong>無須手工特徵，透過提示詞或少量範例適應新任務。</td>
               </tr>
               <tr>
                 <td><strong>硬體與成本</strong></td>
                 <td>標準 CPU 即可快速訓練與毫秒級推論，部署成本最低。</td>
                 <td>訓練需 GPU / TPU 加速；邊緣推論常需量化壓縮。</td>
-                <td>預訓練需數千至萬張高階 GPU 叢集；實務多採 API 呼叫或微調開源權重。</td>
+                <td>訓練需 GPU；部署常經 TensorRT / ONNX 量化達成邊緣即時 FPS。</td>
+                <td>預訓練需萬卡 GPU 叢集；實務多採 API 呼叫或 QLoRA 微調。</td>
               </tr>
               <tr>
                 <td><strong>代表演算法</strong></td>
-                <td>線性/邏輯迴歸、決策樹、隨機森林、SVM、XGBoost、K-Means。</td>
-                <td>MLP、CNN（ResNet）、RNN/LSTM、Autoencoder、Diffusion。</td>
-                <td>Decoder-Only（GPT / Llama / DeepSeek）、Encoder（BERT）、MoE 推理模型。</td>
+                <td>邏輯迴歸、隨機森林、SVM、XGBoost、LightGBM、K-Means。</td>
+                <td>MLP、CNN（ResNet）、RNN/LSTM、Autoencoder、Transformer。</td>
+                <td>ResNet、YOLO 系列、Faster R-CNN、U-Net、ViT、SAM 2、CLIP。</td>
+                <td>GPT / Gemini / Claude / Llama / DeepSeek-R1、MoE 推理架構。</td>
               </tr>
               <tr>
                 <td><strong>殺手級應用</strong></td>
-                <td>金融風控與詐欺偵測、需求預測、設備預測性維護、客群細分。</td>
-                <td>醫療影像輔助診斷、自駕車視覺感知、即時語音辨識、個人化推薦。</td>
-                <td>AI 對話助理、程式碼生成與重構、長文件摘要翻譯、企業 RAG 與自主 Agent。</td>
+                <td>金融風控與詐欺偵測、需求預測、預測性維護、客群細分。</td>
+                <td>即時語音辨識、多感測器異常偵測、個人化推薦排序引擎。</td>
+                <td>工廠 AOI 瑕疵檢測、醫療 MRI/X 光判讀、自駕車視覺感知、人臉辨識。</td>
+                <td>AI 對話助理、程式生成與重構、企業 RAG 檢索與自主 Agent。</td>
               </tr>
             </tbody>
           </table>
@@ -965,7 +1279,7 @@
         <div class="advisor-box reveal">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <h3 style="margin:0 0 4px; font-size:1.3rem;">🧭 互動選型顧問：「我的專案該用 ML、DL 還是 LLM？」</h3>
+              <h3 style="margin:0 0 4px; font-size:1.3rem;">🧭 互動選型顧問：「我的專案該用 ML、DL、CV 還是 LLM？」</h3>
               <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">點選下方最接近您業務情境的卡片，立即取得架構建議與原因解析：</p>
             </div>
           </div>
@@ -979,13 +1293,13 @@
     <!-- ====================================================================
          SECTION 9: SEARCHABLE GLOSSARY
          ==================================================================== -->
-    <section class="section" id="glossary">
+    <section class="section section-alt" id="glossary">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow">09 / Quick Reference Glossary</div>
+          <div class="section-eyebrow">10 / Quick Reference Glossary</div>
           <h2 class="section-title">核心術語速查詞典</h2>
           <p class="section-desc">
-            輸入關鍵字（例如 <code>Transformer</code>、<code>XGBoost</code>、<code>RAG</code>、<code>MoE</code> 或 <code>RLHF</code>）即時篩選重點解釋。
+            輸入關鍵字（例如 <code>YOLO</code>、<code>IoU</code>、<code>Transformer</code>、<code>XGBoost</code>、<code>LoRA</code> 或 <code>RAG</code>）即時篩選重點解釋。
           </p>
         </div>
 
@@ -1008,7 +1322,7 @@
         <div>
           <div class="brand" style="margin-bottom:10px;">
             <span class="brand-mark">AI</span>
-            <span>智慧演進圖譜｜ML・DL・LLM</span>
+            <span>智慧演進圖譜｜ML・DL・CV・LLM</span>
           </div>
           <p style="margin:0; font-size:0.86rem; color:var(--text-secondary); max-width:520px;">
             本互動式知識網頁由公開學術論文、權威技術文獻與實證統計資料系統化整理製作，所有圖表、互動實驗室與視覺插畫皆採本地資源封裝，支援離線瀏覽與深淺色雙主題閱讀。
@@ -1024,6 +1338,7 @@
             <span class="source-tag">IBM &amp; Databricks AI Guides</span>
             <span class="source-tag">Our World in Data</span>
             <span class="source-tag">MMLU &amp; GPQA Benchmarks</span>
+            <span class="source-tag">ImageNet / COCO / YOLO / SAM Papers</span>
           </div>
         </div>
       </div>
